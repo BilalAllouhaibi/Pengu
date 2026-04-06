@@ -90,12 +90,21 @@ methods:{
     console.log(this.playlists)
   },
   async chosePlaylist(playlistId){
-    let data = await axios.get(`https://yt-music-api.herokuapp.com/api/yt/playlist/${playlistId}`)
-    this.chosenPlaylistSongs =JSON.parse(JSON.stringify( data.data.content));
-    console.log(this.chosenPlaylistSongs)
-    window.player.cuePlaylist(this.chosenPlaylistSongs);
-    window.player.loadPlaylist(this.chosenPlaylistSongs.map(x=>x.videoId))
-    this.musicPlayer = true
+    try {
+      const apiKey = process.env.VUE_APP_YOUTUBE_API_KEY
+      const response = await axios.get(`https://www.googleapis.com/youtube/v3/playlistItems`, {
+        params: { part: "snippet", playlistId: playlistId, maxResults: 50, key: apiKey }
+      })
+      this.chosenPlaylistSongs = response.data.items.map(item => ({
+        videoId: item.snippet.resourceId.videoId,
+        name: item.snippet.title
+      }))
+      window.player.cuePlaylist(this.chosenPlaylistSongs);
+      window.player.loadPlaylist(this.chosenPlaylistSongs.map(x=>x.videoId))
+      this.musicPlayer = true
+    } catch(error) {
+      alert("Error loading playlist. Check your API key.")
+    }
   },
   goToSong(videoId){
     console.log(videoId)

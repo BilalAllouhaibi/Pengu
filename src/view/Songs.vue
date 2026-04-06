@@ -178,10 +178,24 @@ export default {
     if(this.$route.query.results){
     await this.$store.dispatch("searchSong", this.searchTerm);
     }else if(this.routeId){
-      try{let data = await axios.get(`https://yt-music-api.herokuapp.com/api/yt/song/${this.routeId}`)
-      this.chosenSong = data.data
+      try{
+        const apiKey = process.env.VUE_APP_YOUTUBE_API_KEY
+        const response = await axios.get(`https://www.googleapis.com/youtube/v3/videos`, {
+          params: { part: "snippet", id: this.routeId, key: apiKey }
+        })
+        const video = response.data.items[0]
+        const t = video.snippet.thumbnails
+        this.chosenSong = {
+          videoId: this.routeId,
+          name: video.snippet.title,
+          artist: { name: video.snippet.channelTitle },
+          thumbnails: [
+            t.default || { url: "" },
+            t.medium || t.default || { url: "" }
+          ]
+        }
       }catch(error){
-        alert("error")
+        alert("error loading song")
       }
     }
    },
