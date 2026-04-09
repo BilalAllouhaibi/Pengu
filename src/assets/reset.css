@@ -76,12 +76,12 @@ button {
 	vertical-align: baseline;
 	background: transparent;
 	text-decoration: none;
-	font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 
 body {
 	line-height: 1;
-	background-color: rgb(54, 54, 54);
+	background-color: var(--bg-primary);
 }
 
 article,
@@ -125,15 +125,15 @@ a {
 
 /* change colours to suit your needs */
 ins {
-	background-color: #ff9;
-	color: #000;
+	background-color: var(--color-highlight);
+	color: var(--color-highlight-text);
 	text-decoration: none;
 }
 
 /* change colours to suit your needs */
 mark {
-	background-color: #ff9;
-	color: #000;
+	background-color: var(--color-highlight);
+	color: var(--color-highlight-text);
 	font-style: italic;
 	font-weight: bold;
 }
@@ -158,7 +158,7 @@ hr {
 	display: block;
 	height: 1px;
 	border: 0;
-	border-top: 1px solid #cccccc;
+	border-top: 1px solid var(--border-color);
 	margin: 1em 0;
 	padding: 0;
 }
